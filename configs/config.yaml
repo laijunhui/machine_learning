@@ -1,12 +1,19 @@
-defaults:
-  seed: 42
-  experiment_name: "baseline"
+seed: 42
+experiment_name: "baseline"
 
 data:
-  raw_path: "data/raw"
+  raw_path: "data/raw/synthetic_classification.csv"
   processed_path: "data/processed"
 
 training:
-  epochs: 10
-  batch_size: 32
-  lr: 0.001
+  num_boost_round: 100
+  test_size: 0.2
+  random_state: 42
+
+model:
+  out: "models/xgb_model.joblib"
+
+xgboost:
+  objective: "auto"  # use 'binary:logistic' or 'multi:softprob' or 'auto' to infer
+  eval_metric: "logloss"
+  verbosity: 0

@@ -6,3 +6,4 @@ pyyaml
 jupyter
 pytest
 torch # optional, remove if not using PyTorch
+xgboost
